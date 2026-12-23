@@ -1,0 +1,84 @@
+@import "tailwindcss";
+.courses-swiper .swiper-wrapper {
+  align-items: stretch;
+}
+
+.courses-swiper .swiper-slide {
+  height: auto;
+  display: flex;
+}
+
+.courses-swiper .swiper-slide > div {
+  width: 100%;
+}
+
+
+/* Course Carousel Navigation Buttons */
+.courses-swiper .swiper-button-next,
+.courses-swiper .swiper-button-prev {
+  width: 42px;
+  height: 42px;
+  background-color: #312e81;
+  color: white;
+  border-radius: 50%;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.3s ease;
+}
+
+/* Arrow Icon Size */
+.courses-swiper .swiper-button-next::after,
+.courses-swiper .swiper-button-prev::after {
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Hover Effect */
+.courses-swiper .swiper-button-next:hover,
+.courses-swiper .swiper-button-prev:hover {
+  background-color: #4338ca;
+  transform: scale(1.1);
+}
+
+/* Disabled Button */
+.courses-swiper .swiper-button-disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* Recruiter Infinite Scrolling Animation */
+
+.recruiter-track {
+  display: flex;
+  width: max-content;
+}
+
+.recruiter-left {
+  animation: recruiterLeft 30s linear infinite;
+}
+
+.recruiter-right {
+  animation: recruiterRight 30s linear infinite;
+}
+
+.recruiter-left:hover,
+.recruiter-right:hover {
+  animation-play-state: paused;
+}
+
+@keyframes recruiterLeft {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes recruiterRight {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
