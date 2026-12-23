@@ -1,5 +1,6 @@
 
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom'
+import { useEffect } from 'react'
 
 import Navbar from './components/Navbar'
 import Hero from './components/Hero'
@@ -17,6 +18,17 @@ import FinalCTA from './components/FinalCTA'
 import Footer from './components/Footer'
 import BackToTop from './components/BackToTop'
 import PrivacyPolicy from './PrivacyPolicy'
+
+// Automatically scroll to the top whenever the route changes
+function ScrollToTop() {
+  const { pathname } = useLocation()
+
+  useEffect(() => {
+    window.scrollTo(0, 0)
+  }, [pathname])
+
+  return null
+}
 
 function Home() {
   return (
@@ -43,6 +55,8 @@ function Home() {
 function App() {
   return (
     <BrowserRouter>
+      <ScrollToTop />
+
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/privacy-policy" element={<PrivacyPolicy />} />
